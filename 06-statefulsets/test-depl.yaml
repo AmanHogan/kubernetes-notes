@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  # Unique resource name in namespace
+  name: hello-deploy
+  # Non-unique labels to organize and select resources
+  labels:
+    app: hello-app
+spec:
+  replicas: 3
+  # Selector: labels used to identify the Pods this Deployment manages
+  selector:
+    matchLabels:
+      app: hello-app
+  # Template: the Pod template applied to created Pods (labels here must match selector)
+  template:
+    metadata:
+      labels:
+        app: hello-app
+    # Spec: desired state for Pods created by this Deployment
+    spec:
+      containers:
+        - name: hello-container
+          image: nginx
+          # Ports: container ports to expose from the Pod
+          ports:
+            - containerPort: 80

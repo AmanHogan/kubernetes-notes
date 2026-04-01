@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv-nfs
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes: [ ReadWriteMany ] 
+  nfs:
+    server: 192.168.1.100
+    path: /exports/pg-data 
+  persistentVolumeReclaimPolicy: Retain
+
+# Verify NFS is mounted from within minikube (debugging):
+# minikube ssh -- sudo showmount -e 192.168.1.100

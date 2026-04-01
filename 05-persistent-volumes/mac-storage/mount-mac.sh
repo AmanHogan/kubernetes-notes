@@ -1,0 +1,1 @@
+minikube mount /Users/amanhogan/minikube-shared:/data/minikube-pv

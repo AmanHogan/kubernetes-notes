@@ -1,0 +1,63 @@
+{
+  "Kubernetes Deployment": {
+    "scope": "yaml",
+    "prefix": "deployment",
+    "body": [
+      "apiVersion: apps/v1",
+      "kind: Deployment",
+      "metadata:",
+      "  # Unique resource name in namespace",
+      "  name: ${1:hello-deploy}",
+      "  # Non-unique labels to organize and select resources",
+      "  labels:",
+      "    app: ${2:hello-app}",
+      "spec:",
+      "  replicas: ${3:3}",
+      "  # Selector: labels used to identify the Pods this Deployment manages",
+      "  selector:",
+      "    matchLabels:",
+      "      app: ${2:hello-app}",
+      "  # Template: the Pod template applied to created Pods (labels here must match selector)",
+      "  template:",
+      "    metadata:",
+      "      labels:",
+      "        app: ${2:hello-app}",
+      "    # Spec: desired state for Pods created by this Deployment",
+      "    spec:",
+      "      containers:",
+      "        - name: ${4:hello-container}",
+      "          image: ${5:nginx:1.25}",
+      "          # Ports: container ports to expose from the Pod",
+      "          ports:",
+      "            - containerPort: ${6:80}"
+    ],
+    "description": "Scaffold a Deployment manifest (workspace snippet)"
+  },
+  "Kubernetes Service": {
+    "scope": "yaml",
+    "prefix": "service",
+    "body": [
+      "apiVersion: v1",
+      "kind: Service",
+      "metadata:",
+      "  # Unique resource name in namespace",
+      "  name: ${1:test-service}",
+      "  # Non-unique labels to organize and select resources",
+      "  labels:",
+      "    app: ${2:hello-app}",
+      "spec:",
+      "  # Type: how the Service is exposed (ClusterIP = internal, NodePort/LoadBalancer = external)",
+      "  type: ${3:ClusterIP}",
+      "  # Selector: selects the Pods that will receive traffic from this Service",
+      "  selector:",
+      "    app: ${2:hello-app}",
+      "  # Ports: maps service port to target pod port",
+      "  ports:",
+      "    - name: http",
+      "      port: ${4:80}",
+      "      targetPort: ${5:80}",
+      "      protocol: TCP"
+    ],
+    "description": "Scaffold a Service manifest (workspace snippet)"
+  }
+}
